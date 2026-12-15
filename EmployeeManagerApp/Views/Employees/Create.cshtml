@@ -1,0 +1,17 @@
+@model Employee
+@{
+    ViewData["Title"] = "Add Employee";
+}
+<div class="back-row"><a asp-action="Index">← Back to employees</a></div>
+<div class="form-card">
+    <p class="eyebrow">NEW RECORD</p>
+    <h1>Add Employee</h1>
+    <p class="muted">Enter the employee information below.</p>
+    <form asp-action="Create" method="post">
+        <partial name="_EmployeeForm" model="Model" />
+        <div class="form-actions">
+            <a class="button secondary" asp-action="Index">Cancel</a>
+            <button class="button primary" type="submit">Save Employee</button>
+        </div>
+    </form>
+</div>

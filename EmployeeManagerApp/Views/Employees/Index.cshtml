@@ -1,0 +1,61 @@
+@model IEnumerable<Employee>
+@{
+    ViewData["Title"] = "Employees";
+}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">EMPLOYEE DIRECTORY</p>
+        <h1>Employees</h1>
+        <p class="muted">Manage employee records in your database.</p>
+    </div>
+    <a class="button primary" asp-action="Create">+ Add Employee</a>
+</div>
+
+@if (TempData["Success"] is string message)
+{
+    <div class="alert success">@message</div>
+}
+
+<div class="panel">
+    @if (!Model.Any())
+    {
+        <div class="empty">
+            <h2>No employees yet</h2>
+            <p>Add your first employee to get started.</p>
+            <a class="button primary" asp-action="Create">Create employee</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Full Name</th>
+                        <th>Department</th>
+                        <th class="numeric">Salary</th>
+                        <th class="actions-heading">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var employee in Model)
+                {
+                    <tr>
+                        <td class="muted">#@employee.Id</td>
+                        <td><strong>@employee.FullName</strong></td>
+                        <td>@employee.Department</td>
+                        <td class="numeric">@employee.Salary.ToString("C")</td>
+                        <td class="actions">
+                            <a asp-action="Details" asp-route-id="@employee.Id">Details</a>
+                            <a asp-action="Edit" asp-route-id="@employee.Id">Edit</a>
+                            <a class="danger-link" asp-action="Delete" asp-route-id="@employee.Id">Delete</a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        <div class="table-foot">@Model.Count() employee record(s)</div>
+    }
+</div>

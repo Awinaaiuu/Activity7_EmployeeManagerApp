@@ -1,0 +1,18 @@
+@model Employee
+@{
+    ViewData["Title"] = "Edit Employee";
+}
+<div class="back-row"><a asp-action="Index">← Back to employees</a></div>
+<div class="form-card">
+    <p class="eyebrow">UPDATE RECORD #@Model.Id</p>
+    <h1>Edit Employee</h1>
+    <p class="muted">Update the employee information below.</p>
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="Id" />
+        <partial name="_EmployeeForm" model="Model" />
+        <div class="form-actions">
+            <a class="button secondary" asp-action="Index">Cancel</a>
+            <button class="button primary" type="submit">Save Changes</button>
+        </div>
+    </form>
+</div>

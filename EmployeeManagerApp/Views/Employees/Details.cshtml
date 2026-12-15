@@ -1,0 +1,18 @@
+@model Employee
+@{
+    ViewData["Title"] = "Employee Details";
+}
+<div class="back-row"><a asp-action="Index">← Back to employees</a></div>
+<div class="form-card">
+    <p class="eyebrow">EMPLOYEE RECORD #@Model.Id</p>
+    <h1>Employee Details</h1>
+    <dl class="details-list">
+        <div><dt>Full Name</dt><dd>@Model.FullName</dd></div>
+        <div><dt>Department</dt><dd>@Model.Department</dd></div>
+        <div><dt>Salary</dt><dd>@Model.Salary.ToString("C")</dd></div>
+    </dl>
+    <div class="form-actions">
+        <a class="button secondary" asp-action="Index">Back</a>
+        <a class="button primary" asp-action="Edit" asp-route-id="@Model.Id">Edit Employee</a>
+    </div>
+</div>
